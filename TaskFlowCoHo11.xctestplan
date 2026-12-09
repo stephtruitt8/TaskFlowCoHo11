@@ -1,0 +1,38 @@
+{
+  "configurations" : [
+    {
+      "id" : "DD8CAD23-6B46-4AED-9D83-A6B249EA6723",
+      "name" : "Test Scheme Action",
+      "options" : {
+
+      }
+    }
+  ],
+  "defaultOptions" : {
+    "performanceAntipatternCheckerEnabled" : true,
+    "targetForVariableExpansion" : {
+      "containerPath" : "container:TaskFlowCoHo11.xcodeproj",
+      "identifier" : "2C73641A30C7945F00A9AC29",
+      "name" : "TaskFlowCoHo11"
+    }
+  },
+  "testTargets" : [
+    {
+      "parallelizable" : false,
+      "target" : {
+        "containerPath" : "container:TaskFlowCoHo11.xcodeproj",
+        "identifier" : "2C73642730C7946100A9AC29",
+        "name" : "TaskFlowCoHo11Tests"
+      }
+    },
+    {
+      "parallelizable" : true,
+      "target" : {
+        "containerPath" : "container:TaskFlowCoHo11.xcodeproj",
+        "identifier" : "2C73643130C7946100A9AC29",
+        "name" : "TaskFlowCoHo11UITests"
+      }
+    }
+  ],
+  "version" : 1
+}
