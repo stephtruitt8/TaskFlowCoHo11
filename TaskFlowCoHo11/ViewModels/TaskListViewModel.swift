@@ -13,13 +13,13 @@ class TaskListViewModel: ObservableObject {
     
     // MARK: Class #1 Functions
     /// Add task function
-    func addTask(title: String) {
+    func addTask(title: String, priority: Priority = .medium) {
         let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
         
         guard !trimmed.isEmpty else { return }
         
         
-        tasks.append(TaskItem(title: trimmed))
+        tasks.append(TaskItem(title: trimmed, priority: priority))
     }
     
     /// Delete task function
@@ -37,5 +37,56 @@ class TaskListViewModel: ObservableObject {
     /// Completed count text
     var completedCount: Int {
         tasks.filter { $0.isCompleted }.count
+    }
+    
+    // MARK: Class #2 Functions
+    
+    func tasks(for priority: Priority) -> [TaskItem] {
+        tasks.filter { $0.priority == priority }
+    }
+    
+    var tasksSortedByPriority: [TaskItem] {
+        let order: [Priority] = [.high, .medium, .low]
+        
+        return tasks.sorted {
+            guard let i = order.firstIndex(of: $0.priority),
+                  let j = order.firstIndex(of: $1.priority)
+                    else { return false }
+            return i < j
+            
+        }
+    }
+    
+    func toggleFavorite(id: UUID) {
+        guard let index = tasks.firstIndex(where: { $0.id == id }) else {
+            return
+        }
+        tasks[index].isFavorite.toggle()
+    }
+    
+    var favoriteTasks: [TaskItem] {
+        tasks.filter { $0.isFavorite }
+    }
+    
+    func updatePriority(id: UUID, priority: Priority) {
+        guard let index = tasks.firstIndex(where: { $0.id == id }) else {
+            return
+        }
+
+        tasks[index].priority = priority
+        
+    }
+    
+    func sortTasksByPriority() {
+        let priorityOrder: [Priority: Int] = [
+            .high: 0,
+            .medium: 1,
+            .low: 2
+        ]
+
+        tasks.sort {
+            priorityOrder[$0.priority, default: 3] <
+            priorityOrder[$1.priority, default: 3]
+        }
     }
 }
